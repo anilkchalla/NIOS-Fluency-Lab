@@ -52,3 +52,13 @@ Progress is stored on the current browser/device, up to the latest 250 sets.
 The Progress screen exports history to CSV or clears it. Refreshing or closing
 an unfinished set discards it; completed results are retained. Clear browser
 data or change origins/devices and the history is not automatically transferred.
+
+## Pen-and-paper practice / PDF
+
+1. Choose the practice focus (mixed, calculation, algebra or mistake review).
+2. Under Pen-and-paper practice, choose a time target (10 minutes by default) and select **Generate paper test**.
+3. Choose **Print / save test PDF**. Print in A4 portrait or choose Save as PDF from your browser's printer/destination options. Use 100% scale and disable browser-generated headers/footers if shown.
+4. Choose **Print / save answer key** separately for checking and the immediate concept/technique/strategy debrief. The set codes must match.
+5. Select **Generate another paper test** for a fresh set. A generated paper does not start the online timer or update online mastery history. The paper test and its matching key remain available until another paper is generated or the page is reloaded.
+
+The print layout includes ten questions, working space and an answer line for each question. The test has no answers, clues or technique labels. The separate key includes answers, worked guidance and a short debrief form. All printing uses the browser's built-in print / PDF dialog; no extra files or internet access are required.

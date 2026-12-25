@@ -10,6 +10,36 @@
 @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.sidebar .sidecard:last-child{grid-column:auto}.maincard{min-height:400px}.wrap{padding:0 18px 25px}.headline{margin-top:23px}.historygraph{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.wrap{padding:0 12px 22px}.topbar{min-height:64px}.brand strong{font-size:15px}.brand small{font-size:10px}.mark{height:36px;width:36px;font-size:22px}.navbtn{padding:8px;font-size:12px}.headline{align-items:start}.headline .pill{display:none}.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}.level{min-height:64px;padding:9px}.level.selected{padding:8px}.level strong{margin-bottom:4px}.level:last-child{grid-column:span 2}.layout{gap:12px}.maincard{padding:18px;min-height:365px;gap:15px}.qnav{gap:4px}.qnum{height:32px;font-size:12px}.sidebar{grid-template-columns:1fr}.sidecard{padding:17px}.ready-metric{padding:10px}.ready-metric strong{font-size:20px}.ready-metric span{font-size:11px}.btn{padding:12px 13px}.historycard{padding:16px}.historygraph{grid-template-columns:repeat(2,1fr)}.resultmetric strong{font-size:21px}.equation{font-size:29px}.answerbox input{font-size:20px}.answerbox .btn{font-size:14px}.sidebar .hintcard{order:-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Paper practice: worksheet and answer sheet have their own print layout. */
+.paper-options{border-top:1px solid var(--line);padding-top:17px;margin-top:5px;display:grid;gap:11px}
+.paper-options h3{font-size:17px}.paper-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.paper-ready{background:#f0f5ef;border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px}.paper-title{font-weight:700;color:var(--accent)}.paper-options select{max-width:100%}.print-sheet{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{background:white!important;color:#111!important;margin:0!important;padding:0!important;font-size:11pt}
+  body.paper-print>.wrap{display:none!important}
+  body.paper-print>.print-sheet{display:block!important;width:100%;font-family:Arial,Helvetica,sans-serif;color:#111}
+  .print-sheet h1{font-size:19pt;letter-spacing:0;line-height:1.15;margin:0 0 2mm;color:#111}
+  .print-sheet p{margin:1.5mm 0;line-height:1.3}
+  .print-kicker{font-size:9pt;font-weight:bold;text-transform:uppercase;letter-spacing:.8pt}
+  .print-head{border-bottom:1.4pt solid #222;padding-bottom:3mm;margin-bottom:4mm}
+  .print-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2mm;font-size:10pt}
+  .print-info{display:grid;grid-template-columns:1.4fr 1fr;gap:4mm;font-size:10pt;margin-top:4mm}
+  .print-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7mm;row-gap:0}
+  .print-question{min-height:37mm;border-bottom:.65pt solid #999;break-inside:avoid;padding:3mm 1mm 2mm;display:flex;gap:2.5mm}
+  .print-number{font-weight:bold;font-size:11pt;min-width:6mm;padding-top:1mm}
+  .print-qbody{min-width:0;flex:1;display:flex;flex-direction:column}
+  .print-prompt{font-family:Georgia,"Times New Roman",serif;font-size:14pt;line-height:1.3;overflow-wrap:anywhere;min-height:8mm}
+  .print-sheet .frac{font-size:.83em}
+  .print-working{height:7mm;border-bottom:.4pt dotted #aaa}
+  .print-answer{display:flex;align-items:end;gap:2mm;font-size:9pt;min-height:7mm}
+  .print-answer span{flex:1;border-bottom:.7pt solid #333;min-height:6mm}
+  .print-footer{font-size:9pt;margin-top:4mm;display:flex;justify-content:space-between;gap:4mm}
+  .key-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7mm}
+  .key-item{padding:3mm 0;border-bottom:.5pt solid #aaa;break-inside:avoid;min-height:25mm}
+  .key-item strong{display:block;font-size:11pt;line-height:1.25}.key-item .print-prompt{font-size:12pt;line-height:1.22;margin:1.5mm 0;min-height:0}.key-item p{font-size:9.5pt;margin:1mm 0;line-height:1.24}
+  .debrief{margin-top:4mm;break-inside:avoid;font-size:10pt}.debrief h2{font-size:13pt;margin:0 0 2mm}.debrief p{margin:2mm 0}
+}
 </style>
 </head>
 <body><div class="wrap">
@@ -26,7 +56,13 @@
 <div class="ready-grid"><div class="ready-metric"><strong>10</strong><span>Questions</span></div><div class="ready-metric"><strong id="readyTime">Untimed</strong><span>Time target</span></div><div class="ready-metric"><strong id="readyAcc">100%</strong><span>Accuracy target</span></div></div>
 <label class="mode-line"><span class="small">Practice focus</span><select id="focus"><option value="mixed">Mixed · 5 calculation + 5 algebra</option><option value="calc">Calculation only</option><option value="alg">Signs &amp; algebra only</option><option value="weak">Review frequent mistakes</option></select></label>
 <p class="small">Enter whole numbers, decimals or fractions (e.g. −3/4). Answers are checked at the end. Use Enter to move to the next question.</p>
-<div><button class="btn primary" id="startBtn">Start fresh set <span aria-hidden="true">→</span></button></div></div></div>
+<div><button class="btn primary" id="startBtn">Start fresh set <span aria-hidden="true">→</span></button></div>
+<section class="paper-options" aria-label="Pen and paper practice">
+<div><h3>Pen-and-paper practice</h3><p class="small">Generate ten fresh questions using the selected practice focus. Print a worksheet or save it as a PDF, then use the separate key for the debrief.</p></div>
+<label class="mode-line"><span class="small">Paper time target</span><select id="paperTime"><option value="10" selected>10 min</option><option value="5">5 min</option><option value="4">4 min</option><option value="3">3 min</option><option value="2">2 min</option><option value="0">Untimed</option></select></label>
+<div class="paper-actions"><button class="btn secondary" id="generatePaperBtn">Generate paper test</button></div>
+<div id="paperReady" class="paper-ready" hidden><p class="paper-title" id="paperStatus" aria-live="polite"></p><div class="paper-actions"><button class="btn primary" id="printTestBtn">Print / save test PDF</button><button class="btn secondary" id="printKeyBtn">Print / save answer key</button></div><p class="small">Both pages use the same set code. The test contains no answers or clues. Generate a new set for the next practice round. Paper scores are not automatically recorded.</p></div>
+</section></div></div>
 <div id="active" hidden>
 <div class="statusline"><span id="qCounter">Question 1 of 10</span><span id="miniClock" aria-label="Time"></span><span id="answeredCount">0 answered</span></div>
 <div class="track" style="margin:10px 0 14px"><div class="fill" id="answerFill"></div></div>
@@ -48,6 +84,7 @@
 </main>
 <footer><span>NIOS Mathematics Tests · Arithmetic &amp; algebra fluency</span><span id="storageNote">Progress stored locally on this device.</span></footer>
 </div>
+<section id="printSheet" class="print-sheet" aria-hidden="true"></section>
 <script>
 "use strict";
 // Pure question engine: all answers are exact rational numbers.
@@ -121,6 +158,44 @@ try{const raw=localStorage.getItem(STORAGE);history=raw?JSON.parse(raw):[];if(!A
 function saveHistory(){try{localStorage.setItem(STORAGE,JSON.stringify(history));storageOK=true}catch(e){storageOK=false}$("storageNote").textContent=storageOK?"Progress stored locally on this device.":"Browser storage unavailable; export results before closing."}
 const levelById=id=>LEVELS.find(l=>l.id===id);
 let selected=0, phase="ready", session=null, current=0, answers=[], started=0, questionStarted=0, duration=0, interval=null, assisted=false, previousPrompts=new Set(), showingExample=false;
+ 
+// Pen-and-paper sets are independent of the online timer and mastery history.
+const paperFocusText={mixed:"Mixed arithmetic and algebra",calc:"Calculation",alg:"Signs and algebra",weak:"Frequent mistakes"};
+let paperSet=null,paperPreviousPrompts=new Set();
+function escapePrint(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function generatePaper(){
+ if(phase!=="ready")return;
+ const focus=$("focus").value,minutes=Number($("paperTime").value);
+ const questions=createSet(focus,history,new Set([...previousPrompts,...paperPreviousPrompts]));
+ paperPreviousPrompts=new Set(questions.map(q=>q.html));
+ const code="FL-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+ paperSet={questions,focus,minutes,code,date:new Date().toLocaleDateString()};
+ $("paperReady").hidden=false;
+ $("paperStatus").textContent=paperSet.code+" · "+paperFocusText[focus]+" · "+(minutes?minutes+" min":"Untimed");
+ $("generatePaperBtn").textContent="Generate another paper test";
+}
+function paperMarkup(set,key=false){
+ const E=escapePrint;
+ const head='<div class="print-head"><div class="print-kicker">NIOS Mathematics 211 · Fluency Lab</div><h1>'+(key?"Answer key and debrief":"Pen-and-paper practice test")+'</h1><div class="print-meta"><span><b>Set:</b> '+E(set.code)+'</span><span>'+E(paperFocusText[set.focus])+'</span><span>'+E(set.date)+'</span></div>'+
+ (key?'<p>Use this sheet only after completing the matching test. Award one mark per correct answer.</p>':'<div class="print-info"><span>Name: __________________________</span><span>Time target: '+(set.minutes?set.minutes+' min':'Untimed')+' · 10 marks</span></div><p>Answer all ten questions. No calculator. Simplify fractions, evaluate expressions and solve equations for x. Show working where useful.</p>')+'</div>';
+ if(key){
+  return head+'<div class="key-grid">'+set.questions.map((q,i)=>'<div class="key-item"><strong>'+ (i+1)+'. '+E(q.skill)+' — '+E(minus(format(q.answer)))+'</strong><div class="print-prompt">'+q.html+'</div><p>'+E(q.solution)+'</p></div>').join("")+'</div><div class="debrief"><h2>Immediate debrief</h2><p>Score: ____ / 10 &nbsp;&nbsp; Time used: ______ &nbsp;&nbsp; Questions to revisit: __________</p><p>Concept to revisit: __________________________________________________________</p><p>Technique to improve: _______________________________________________________</p><p>Strategy for next set: ________________________________________________________</p></div>';
+ }
+ return head+'<div class="print-grid">'+set.questions.map((q,i)=>'<div class="print-question"><div class="print-number">'+(i+1)+'.</div><div class="print-qbody"><div class="print-prompt">'+q.html+'</div><div class="print-working"></div><div class="print-working"></div><div class="print-answer">Answer: <span></span></div></div></div>').join("")+'</div><div class="print-footer"><span>Time used: __________</span><span>Score: ______ / 10 (after marking)</span><span>Set '+E(set.code)+'</span></div>';
+}
+function printPaper(key=false){
+ if(!paperSet||phase!=="ready")return;
+ $("printSheet").innerHTML=paperMarkup(paperSet,key);
+ document.body.classList.add("paper-print");
+ const originalTitle=document.title;
+ document.title="NIOS_Fluency_"+paperSet.code+(key?"_Answer_Key":"_Test");
+ try{window.print()}finally{document.title=originalTitle;}
+}
+$("generatePaperBtn").onclick=generatePaper;
+$("printTestBtn").onclick=()=>printPaper(false);
+$("printKeyBtn").onclick=()=>printPaper(true);
+window.addEventListener("afterprint",()=>document.body.classList.remove("paper-print"));
+
 function fmtTime(seconds){let s=Math.max(0,Math.floor(seconds));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function displayLevel(){return LEVELS[selected]}
 function latestFor(id){return history.filter(h=>h.level===id&&h.focus==="mixed"&&(!h.assisted||id==="concept"))}
